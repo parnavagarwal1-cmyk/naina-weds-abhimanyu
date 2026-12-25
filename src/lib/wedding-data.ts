@@ -1,5 +1,6 @@
 import type { WeddingData } from "@/types/wedding";
 
+const RESIDENCE_URL = "https://maps.app.goo.gl/fT7tCFsaRiAz6d6X9?g_st=ic";
 const ROYAL_CASTLE_URL =
   "https://www.google.com/search?client=safari&hs=3fZW&sca_esv=376b4a9ab72b7ba1&hl=en-in&sxsrf=AKL5yDhW4Ogj7UEFPz69m1qxCqGYI4MdlQ%3A1798110377482&kgmid=%2Fg%2F11k4y9n4qn&q=Royal%20Castle&shem=dlvs1%2Cepsd1%2Cltae%2Crimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Funi%2Fm1%2F3&kgs=00b00fc83c5ba0db";
 
@@ -64,7 +65,7 @@ export const WEDDING_DATA: WeddingData = {
       venue: "At Residence",
       address: "Una, Himachal Pradesh",
       description: "“A sacred and graceful beginning to wedding celebrations”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-2",
@@ -75,7 +76,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "Una, Himachal Pradesh",
       description:
         "“An auspicious gathering of devotion, divine blessings and the eternal grace of Shree Ram”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-3",
@@ -85,7 +86,7 @@ export const WEDDING_DATA: WeddingData = {
       venue: "At Residence",
       address: "Una, Himachal Pradesh",
       description: "Dress Code – Yellow · “A little Haldi, a lot of happiness”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-4",
@@ -96,7 +97,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "Una, Himachal Pradesh",
       description:
         "Dress Code – Green · “Painted in colours of love, tradition & happiness”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-5",
@@ -106,7 +107,7 @@ export const WEDDING_DATA: WeddingData = {
       venue: "At Residence",
       address: "Una, Himachal Pradesh",
       description: "“An afternoon of traditional flavours and togetherness”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-6",
@@ -116,7 +117,7 @@ export const WEDDING_DATA: WeddingData = {
       venue: "At Residence",
       address: "Una, Himachal Pradesh",
       description: "“An auspicious celebration of tradition & blessings”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-7",
@@ -127,7 +128,7 @@ export const WEDDING_DATA: WeddingData = {
       address: "Una, Himachal Pradesh",
       description:
         "“An electrifying night of music, dance & good food. Dance like nobody is watching.”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
     {
       id: "ev-na-8",
@@ -149,16 +150,21 @@ export const WEDDING_DATA: WeddingData = {
       address: "Una, Himachal Pradesh",
       description:
         "“A journey of love, tears & blessings. One home filled with memories, another waiting with dreams.”",
-      mapUrl: "",
+      mapUrl: RESIDENCE_URL,
     },
   ],
-  venueName: "Royal Castle",
+  venueName: "At Residence",
   venueAddress: "Una, Himachal Pradesh",
   venueCity: "Una",
   venueState: "Himachal Pradesh",
-  googleMapsUrl: ROYAL_CASTLE_URL,
-  venueEmbedQuery: "Royal Castle, Una, Himachal Pradesh",
+  googleMapsUrl: RESIDENCE_URL,
+  venueEmbedQuery: "Una, Himachal Pradesh",
   venues: [
+    {
+      name: "At Residence",
+      address: "Una, Himachal Pradesh",
+      mapUrl: RESIDENCE_URL,
+    },
     {
       name: "Royal Castle",
       address: "Una, Himachal Pradesh",
