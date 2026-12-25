@@ -1,8 +1,7 @@
 import type { WeddingData } from "@/types/wedding";
 
 const RESIDENCE_URL = "https://maps.app.goo.gl/fT7tCFsaRiAz6d6X9?g_st=ic";
-const ROYAL_CASTLE_URL =
-  "https://www.google.com/search?client=safari&hs=3fZW&sca_esv=376b4a9ab72b7ba1&hl=en-in&sxsrf=AKL5yDhW4Ogj7UEFPz69m1qxCqGYI4MdlQ%3A1798110377482&kgmid=%2Fg%2F11k4y9n4qn&q=Royal%20Castle&shem=dlvs1%2Cepsd1%2Cltae%2Crimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Funi%2Fm1%2F3&kgs=00b00fc83c5ba0db";
+const ROYAL_CASTLE_URL = "https://maps.app.goo.gl/sYU3H1dmUrQMA7YVA?g_st=ic";
 
 export const WEDDING_DATA: WeddingData = {
   id: "wed-naina-abhimanyu",
@@ -177,7 +176,7 @@ export const WEDDING_DATA: WeddingData = {
     },
   ],
   showRsvp: true,
-  footerSignoff: "Jaswal family.",
+  footerSignoff: "Jaswal Family",
   journeyFromCity: "Una",
   journeyFromCode: "UNA",
   journeyToCity: "Hoshiarpur",

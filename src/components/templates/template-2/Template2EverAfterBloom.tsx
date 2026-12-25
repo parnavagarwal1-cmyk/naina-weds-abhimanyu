@@ -158,7 +158,7 @@ function getEventArtUrl(ev: WeddingEvent, idx: number): string {
     return "/assets/templates/t2/event-sangeet.webp";
   }
   if (/padharo sa|baraat|barat|sawari|ghodi|procession/.test(haystack)) {
-    return "/assets/templates/t2/decor-horse.webp";
+    return "/assets/templates/t2/baraat-groom-horse.webp";
   }
   if (/vidaai|milan|jaimala|varmala|shaadi|wedding|phera|vivah/.test(haystack)) {
     return "/assets/templates/t2/event-shaadi.webp";
@@ -764,7 +764,25 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           className="t2-bloom t2-bloom--br"
         />
 
+        <img
+          src="/assets/templates/t2/decor-jhoomer.webp"
+          alt=""
+          aria-hidden="true"
+          className="t2-hero__jhoomer t2-hero__jhoomer--l"
+        />
+        <img
+          src="/assets/templates/t2/decor-jhoomer.webp"
+          alt=""
+          aria-hidden="true"
+          className="t2-hero__jhoomer t2-hero__jhoomer--r"
+        />
+
         <div ref={heroContentRef} className="t2-hero__content">
+          <img
+            src="/assets/templates/t2/ganesh-logo.webp"
+            alt="Lord Ganesha"
+            className="t2-hero__ganesh"
+          />
           <div className="t2-hero__invocation" aria-label="Shree Ganeshay Namah" />
           {!wedding.hideHeroKicker && (
             <p className="t2-hero__kicker">Together with our families</p>
@@ -845,27 +863,14 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               )}
             </div>
             <img src="/assets/templates/t2/lotus.webp" alt="" loading="lazy" decoding="async" className="t2-lotus" />
-            <div className="t2-invite__meta">
-              <p className="t2-invite__date">{wedding.weddingDateDisplay}</p>
-              {wedding.weddingTimeDisplay && (
-                <p className="t2-invite__time">{wedding.weddingTimeDisplay}</p>
-              )}
-              <p className="t2-invite__venue">
-                {wedding.archVenueLabel ||
-                  `${wedding.venueName}${
-                    wedding.venueAddress ? `, ${wedding.venueAddress}` : ""
-                  }`}
-              </p>
-              <a
-                href={wedding.googleMapsUrl || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="t2-map-pill"
-              >
-                <MapPin size={12} />
-                <span>View on Map</span>
-              </a>
-            </div>
+            <img
+              src="/assets/templates/t2/gold-flourish.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="t2-invite__flourish"
+            />
           </div>
         </div>
 
@@ -996,6 +1001,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-l" />
           <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-r" />
           <img src="/assets/templates/t2/decor-nazar.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--nazar-1" />
+          <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-m1" />
           <img src="/assets/templates/t2/decor-peacock.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--peacock" />
           <img src="/assets/templates/t2/decor-nazar.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--nazar-2" />
           <img src="/assets/templates/t2/decor-chandelier.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--chand-l" />
@@ -1064,7 +1070,25 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                         aria-hidden="true"
                       />
                       <div className="t2-event__body">
-                        <img src={artUrl} alt={ev.name} loading="lazy" decoding="async" className="t2-event__art" />
+                        <img
+                          src={artUrl}
+                          alt={ev.name}
+                          loading="lazy"
+                          decoding="async"
+                          className={`t2-event__art ${
+                            artUrl.includes("baraat-groom-horse")
+                              ? "t2-event__art--horse"
+                              : ""
+                          }`}
+                        />
+                        <img
+                          src="/assets/templates/t2/gold-flourish.webp"
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          className="t2-event__flourish"
+                        />
                         <h3
                           className={`t2-event__title ${
                             isLong ? "t2-event__title--long" : ""
