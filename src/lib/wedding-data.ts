@@ -181,7 +181,7 @@ export const WEDDING_DATA: WeddingData = {
   rsvpNote: "Let us know which celebrations you'll be joining",
   footerMessage:
     "We warmly invite you to join us in celebrating this joyous occasion with love and blessings.",
-  musicUrl: "/assets/audio/abhimanyu-naina-flute-v2.mp3",
+  musicUrl: "/assets/audio/naina-madhaniya-v2.mp3",
   createdAt: "2026-12-25T09:00:00.000Z",
   updatedAt: "2026-12-25T09:00:00.000Z",
 };
