@@ -1017,13 +1017,12 @@
 
 .t2-family-card__intro {
   font-family: var(--t2-script);
-  font-size: clamp(1.02rem, 2.7vw, 1.3rem);
+  font-size: clamp(1rem, 2.5vw, 1.24rem);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--t2-gold-deep);
-  max-width: 34rem;
-  padding: 0 0.75rem;
-  white-space: pre-line;
+  max-width: 39rem;
+  padding: 0 0.5rem;
   text-wrap: balance;
   text-align: center;
   margin: 0 auto;
@@ -1432,11 +1431,11 @@
 
 /* Bare floating transparent watercolor art (NO circle border!) with gentle tilt-bob */
 .t2-event__art {
-  width: clamp(4.75rem, 24cqi, 6.75rem);
-  height: clamp(4.75rem, 24cqi, 6.75rem);
+  width: clamp(4.15rem, 20cqi, 5.85rem);
+  height: clamp(4.15rem, 20cqi, 5.85rem);
   object-fit: contain;
   display: block;
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.05rem;
   animation: t2-event-bob 3.8s ease-in-out infinite;
 }
 
@@ -1472,7 +1471,7 @@
 .t2-event__subtitle {
   font-family: var(--t2-script);
   font-style: italic;
-  font-size: clamp(0.88rem, 3.8cqi, 1.05rem);
+  font-size: clamp(0.76rem, 3.1cqi, 0.94rem);
   font-weight: 600;
   color: var(--t2-gold-deep);
   line-height: 1.2;
@@ -1500,17 +1499,43 @@
   font-family: var(--t2-script);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.18rem;
-  line-height: 1.25;
+  font-size: clamp(0.95rem, 3.8cqi, 1.12rem);
+  line-height: 1.2;
   color: var(--t2-primary);
-  -webkit-text-stroke: 0.018em currentColor;
+  -webkit-text-stroke: 0.015em currentColor;
+}
+
+.t2-head__title--ornate {
+  font-family: var(--t2-tangerine);
+  font-size: clamp(3.3rem, 11vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.96;
+  background-image: linear-gradient(100deg, var(--t2-shloka) 0%, var(--t2-rose) 48%, var(--t2-gold-deep) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(160, 118, 40, 0.22));
+  margin-bottom: 0.35rem;
+}
+
+.t2-event__dress {
+  font-family: var(--t2-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t2-shloka);
+  background: color-mix(in oklab, var(--t2-peach) 36%, var(--t2-ivory));
+  border: 1px solid color-mix(in oklab, var(--t2-gold) 45%, transparent);
+  padding: 0.14rem 0.65rem;
+  border-radius: 9999px;
 }
 
 .t2-event__note {
   font-family: var(--t2-sans);
   font-weight: 600;
-  font-size: 0.84rem;
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.38;
   color: var(--t2-muted);
   max-width: 100%;
   padding: 0 0.25rem;

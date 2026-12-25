@@ -16,6 +16,7 @@ export interface WeddingEvent {
   venue: string;
   address: string;
   description: string;
+  dressCode?: string;
   mapUrl: string;
   mediaUrl?: string;
   mediaType?: "image" | "video";
@@ -70,6 +71,12 @@ export interface WeddingData {
   googleMapsUrl: string;
   venueEmbedQuery: string;
   venues?: { name: string; address?: string; mapUrl?: string }[];
+  venueSectionTitle?: string;
+  archVenueLabel?: string;
+  hideDayBanners?: boolean;
+  hideHeroKicker?: boolean;
+  heroSeparator?: string;
+  ornateEventsHeading?: boolean;
   showRsvp?: boolean;
   footerSignoff?: string;
 

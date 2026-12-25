@@ -588,8 +588,9 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     wedding.events.map((ev) => splitDateHeading(ev.dateLabel).dayKey).filter(Boolean)
   );
   const showDayHeadings =
-    distinctDays.size > 1 ||
-    wedding.events.some((ev) => splitDateHeading(ev.dateLabel).hasTagline);
+    !wedding.hideDayBanners &&
+    (distinctDays.size > 1 ||
+      wedding.events.some((ev) => splitDateHeading(ev.dateLabel).hasTagline));
 
   let lastDayKey = "";
 
@@ -815,10 +816,12 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
 
         <div ref={heroContentRef} className="t2-hero__content">
           <div className="t2-hero__invocation" aria-label="Shree Ganeshay Namah" />
-          <p className="t2-hero__kicker">Together with our families</p>
+          {!wedding.hideHeroKicker && (
+            <p className="t2-hero__kicker">Together with our families</p>
+          )}
           <h1 className={`t2-hero__names ${hasLongNames ? "t2-hero__names--long" : ""}`}>
             <span>{wedding.groomName}</span>
-            <span className="t2-hero__amp">&amp;</span>
+            <span className="t2-hero__amp">{wedding.heroSeparator || "&"}</span>
             <span>{wedding.brideName}</span>
           </h1>
           <div className="t2-hero__rule" />
@@ -898,8 +901,10 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                 <p className="t2-invite__time">{wedding.weddingTimeDisplay}</p>
               )}
               <p className="t2-invite__venue">
-                {wedding.venueName}
-                {wedding.venueAddress ? `, ${wedding.venueAddress}` : ""}
+                {wedding.archVenueLabel ||
+                  `${wedding.venueName}${
+                    wedding.venueAddress ? `, ${wedding.venueAddress}` : ""
+                  }`}
               </p>
               <a
                 href={wedding.googleMapsUrl || "#"}
@@ -956,14 +961,21 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               {generalGroups.length > 0 && (
                 <div className="t2-family-regards">
                   {hasFamilyColumns && <div className="t2-family-rule" />}
-                  {generalGroups.map((g, i) => (
-                    <div key={i} className="t2-family-group">
-                      <div className="t2-family-group__label t2-family-group__label--gold">
-                        {g.label}
+                  {generalGroups.map((g, i) => {
+                    const isGoldHeading = /regards|contact/i.test(g.label);
+                    return (
+                      <div key={i} className="t2-family-group">
+                        <div
+                          className={`t2-family-group__label ${
+                            isGoldHeading ? "t2-family-group__label--gold" : ""
+                          }`}
+                        >
+                          {g.label}
+                        </div>
+                        <p className="t2-family-group__members">{g.members}</p>
                       </div>
-                      <p className="t2-family-group__members">{g.members}</p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -987,7 +999,13 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
         </div>
 
         <div className="t2-head">
-          <h2 className="t2-head__title" data-reveal="short" style={{ transitionDelay: ".08s" }}>
+          <h2
+            className={`t2-head__title ${
+              wedding.ornateEventsHeading ? "t2-head__title--ornate" : ""
+            }`}
+            data-reveal="short"
+            style={{ transitionDelay: ".08s" }}
+          >
             Our Events
           </h2>
           <p className="t2-head__note" data-reveal="short" style={{ transitionDelay: ".16s" }}>
@@ -1052,10 +1070,13 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                         )}
                         <div className="t2-event__date">{dayKey}</div>
                         <div className="t2-event__time">{ev.timeLabel}</div>
-                        <div className="t2-event__venue">{ev.venue}</div>
+                        {ev.dressCode && (
+                          <div className="t2-event__dress">{ev.dressCode}</div>
+                        )}
                         {ev.description && (
                           <div className="t2-event__note">{ev.description}</div>
                         )}
+                        <div className="t2-event__venue">{ev.venue}</div>
                         {ev.mapUrl && (
                           <a
                             href={ev.mapUrl}
@@ -1080,7 +1101,9 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
         {/* The Venue Summary Card (supports single or multiple venues) */}
         {hasMultipleVenues ? (
           <div className="t2-venue-card" data-reveal="">
-            <div className="t2-venue-card__kicker">The Venue</div>
+            <div className="t2-venue-card__kicker">
+              {wedding.venueSectionTitle || "The Venue"}
+            </div>
             <div className="t2-venue-list">
               {wedding.venues!.map((v, i) => (
                 <div key={i} className="t2-venue-item">
@@ -1103,7 +1126,9 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           </div>
         ) : wedding.venueName ? (
           <div className="t2-venue-card" data-reveal="">
-            <div className="t2-venue-card__kicker">The Venue</div>
+            <div className="t2-venue-card__kicker">
+              {wedding.venueSectionTitle || "The Venue"}
+            </div>
             <h3 className="t2-venue-card__name">{wedding.venueName}</h3>
             {wedding.venueAddress && (
               <p className="t2-venue-card__address">{wedding.venueAddress}</p>
